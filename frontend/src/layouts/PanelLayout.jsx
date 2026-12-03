@@ -1,5 +1,7 @@
 // Estructura de los paneles privados: menú lateral según el rol + contenido.
+import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import Cargando from '../components/Cargando.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import Avatar from '../components/Avatar.jsx';
 import Icono from '../components/Icono.jsx';
@@ -59,7 +61,7 @@ export default function PanelLayout() {
         </nav>
       </aside>
       <section className="panel__contenido">
-        <Outlet />
+        <Suspense fallback={<Cargando />}><Outlet /></Suspense>
       </section>
     </div>
   );

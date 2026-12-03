@@ -15,6 +15,15 @@ describe('Salud y catálogos', () => {
     assert.equal((await api('GET', '/ciclos')).data.length, 4);
     assert.equal((await api('GET', '/tecnologias')).data.length, 20);
   });
+  it('los catálogos se pueden guardar en la caché pública; los datos personales no', async () => {
+    for (const ruta of ['/ciclos', '/tecnologias', '/ofertas/opciones']) {
+      assert.match((await api('GET', ruta)).headers.get('cache-control') ?? '', /public.*s-maxage=\d+/, ruta);
+    }
+    const yo = await api('GET', '/auth/yo', { token: await entrar('lucia') });
+    assert.doesNotMatch(yo.headers.get('cache-control') ?? '', /public/);
+    const ofertas = await api('GET', '/ofertas');
+    assert.doesNotMatch(ofertas.headers.get('cache-control') ?? '', /public/, 'las ofertas dependen de quién consulta');
+  });
   it('una ruta inexistente devuelve 404 con el formato de error común', async () => {
     const r = await api('GET', '/no-existe');
     assert.equal(r.status, 404);
