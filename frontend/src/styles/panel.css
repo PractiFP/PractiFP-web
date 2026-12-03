@@ -8,7 +8,7 @@
 .panel__menu { display: flex; flex-direction: column; gap: 2px; }
 .panel__menu a, .panel__menu button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; background: none; border-radius: var(--r-sm); color: var(--muted); font-weight: 500; text-decoration: none; cursor: pointer; text-align: left; white-space: nowrap; }
 .panel__menu a:hover, .panel__menu button:hover { background: var(--surface-2); color: var(--fg); }
-.panel__menu a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.panel__menu a.active { background: var(--primary-soft); color: var(--fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
 .panel__contenido { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .panel__cabecera h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 @media (max-width: 860px) {
@@ -59,7 +59,7 @@
 .pestanas button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
 .pestanas button:hover { color: var(--fg); }
 .pestanas button.activa { color: var(--primary); border-bottom-color: var(--primary); }
-.pestanas__n { font-size: .74rem; background: var(--surface-2); color: var(--fg); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+.pestanas__n { font-size: .74rem; background: var(--surface-2); color: var(--fg); border-radius: 2px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
 .lista-moderacion { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .lista-moderacion__cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .avisos-admin { display: flex; flex-direction: column; gap: 8px; }

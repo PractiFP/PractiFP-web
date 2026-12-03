@@ -42,7 +42,7 @@ textarea.entrada { resize: vertical; min-height: 110px; line-height: 1.5; }
 
 /* ---------- Currículum ---------- */
 .cv { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.cv__icono { width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); flex: none; }
+.cv__icono { width: 46px; height: 46px; border-radius: var(--r); display: grid; place-items: center; background: var(--surface-2); color: var(--muted); flex: none; }
 .cv__icono--ok { background: var(--primary-soft); color: var(--primary); }
 .cv__texto { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
 .cv__texto span { font-size: .86rem; color: var(--muted); }
