@@ -29,7 +29,7 @@ export default function Inicio() {
         <div className="contenedor portada__fila">
           <div>
             <p className="antetitulo">Prácticas para ciclos formativos</p>
-            <h1>Tus prácticas de FP, <em>sin dar vueltas</em>.</h1>
+            <h1>Tus prácticas de<br /> FP, <em>sin dar vueltas</em>.</h1>
             <p className="portada__entradilla">
               Ofertas de empresas para DAM, DAW, ASIR y más. Consulta el proceso de selección antes de inscribirte,
               lee lo que opinan otros alumnos y sigue tus candidaturas en un solo sitio.

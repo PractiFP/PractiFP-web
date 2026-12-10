@@ -62,7 +62,7 @@
 /* ---------- Portada (Inicio) ---------- */
 .portada { background: var(--surface); border-bottom: 1px solid var(--line); }
 .portada__fila { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-block: 52px; }
-.portada h1 { margin-top: 10px; line-height: 1.05; }
+.portada h1 { margin-top: 10px; line-height: 1.08; font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
 .portada h1 em { font-style: normal; color: var(--primary); background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
 .portada__acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
 .portada__entradilla { font-size: 1.08rem; color: var(--muted); max-width: 52ch; margin-top: 16px; }
