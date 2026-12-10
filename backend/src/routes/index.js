@@ -13,6 +13,7 @@ import candidaturasRoutes from './candidaturas.routes.js';
 import proyectosRoutes from './proyectos.routes.js';
 import adminRoutes from './admin.routes.js';
 import instalacionRoutes from './instalacion.routes.js';
+import fotosRoutes from './fotos.routes.js';
 
 const router = Router();
 
@@ -29,5 +30,6 @@ router.use('/candidaturas', candidaturasRoutes);
 router.use('/proyectos', proyectosRoutes);
 router.use('/admin', adminRoutes);
 router.use('/instalacion', instalacionRoutes);
+router.use('/fotos', fotosRoutes);
 
 export default router;

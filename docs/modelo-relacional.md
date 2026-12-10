@@ -6,7 +6,7 @@ Notación: **PK** clave primaria · **FK** clave foránea · **UK** único. Toda
 |---|---|---|
 | CICLOS | id, codigo, nombre | PK(id) · UK(codigo) |
 | TECNOLOGIAS | id, nombre | PK(id) · UK(nombre) |
-| USUARIOS | id, email, password_hash, rol, activo, fecha_registro, privacidad_aceptada, sesiones_desde | PK(id) · UK(email) · rol ∈ {ALUMNO, EMPRESA, ADMIN} |
+| USUARIOS | id, email, password_hash, rol, activo, fecha_registro, privacidad_aceptada, sesiones_desde, foto | PK(id) · UK(email) · rol ∈ {ALUMNO, EMPRESA, ADMIN} |
 | ALUMNOS | id, usuario_id, nombre, apellidos, ciclo_id, curso, centro, localidad, descripcion, cv_ruta | PK(id) · UK(usuario_id) · FK usuario_id → USUARIOS (CASCADE) · FK ciclo_id → CICLOS (SET NULL) · curso entre 1 y 2 |
 | EMPRESAS | id, usuario_id, nombre, descripcion, web, telefono, direccion, localidad, latitud, longitud, verificada | PK(id) · UK(usuario_id) · FK usuario_id → USUARIOS (CASCADE) · latitud entre -90 y 90 · longitud entre -180 y 180 |
 | ALUMNO_TECNOLOGIA | alumno_id, tecnologia_id, nivel | PK(alumno_id, tecnologia_id) · FK → ALUMNOS (CASCADE) · FK → TECNOLOGIAS (RESTRICT) |
@@ -14,6 +14,7 @@ Notación: **PK** clave primaria · **FK** clave foránea · **UK** único. Toda
 | OFERTA_TECNOLOGIA | oferta_id, tecnologia_id, obligatoria | PK(oferta_id, tecnologia_id) · FK → OFERTAS (CASCADE) · FK → TECNOLOGIAS (RESTRICT) |
 | FASES_SELECCION | id, oferta_id, nombre, descripcion, orden, duracion_dias, obligatoria | PK(id) · FK oferta_id → OFERTAS (CASCADE) · UK(oferta_id, orden) · duracion_dias ≥ 0 |
 | CANDIDATURAS | id, alumno_id, oferta_id, fecha_inscripcion, estado, fase_actual_id | PK(id) · UK(alumno_id, oferta_id) · FK → ALUMNOS (CASCADE) · FK → OFERTAS (CASCADE) · FK fase_actual_id → FASES_SELECCION (SET NULL) |
+| MENSAJES | id, candidatura_id, autor, texto, fecha, leido | PK(id) · FK candidatura_id → CANDIDATURAS (CASCADE) · autor ∈ {ALUMNO, EMPRESA} · índice en (candidatura_id, id) |
 | FAVORITOS | alumno_id, oferta_id, fecha_guardado | PK(alumno_id, oferta_id) · FK → ALUMNOS (CASCADE) · FK → OFERTAS (CASCADE) |
 | PROYECTOS | id, alumno_id, titulo, descripcion, imagen_ruta, url_github, url_demo, fecha_creacion | PK(id) · FK alumno_id → ALUMNOS (CASCADE) |
 | PROYECTO_TECNOLOGIA | proyecto_id, tecnologia_id | PK(proyecto_id, tecnologia_id) · FK → PROYECTOS (CASCADE) · FK → TECNOLOGIAS (RESTRICT) |

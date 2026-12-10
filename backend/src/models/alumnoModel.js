@@ -15,7 +15,7 @@ export async function obtenerPerfil(id) {
     `SELECT a.id, a.usuario_id AS usuarioId, a.nombre, a.apellidos, a.curso, a.centro, a.localidad, a.descripcion,
             a.cv_ruta IS NOT NULL AS tieneCv,
             c.id AS cicloId, c.codigo AS cicloCodigo, c.nombre AS cicloNombre,
-            u.activo
+            u.activo, u.foto
        FROM ALUMNOS a
        JOIN USUARIOS u ON u.id = a.usuario_id
        LEFT JOIN CICLOS c ON c.id = a.ciclo_id

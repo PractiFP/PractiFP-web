@@ -15,6 +15,7 @@ import ProcesoSeleccion from '../../../components/ProcesoSeleccion.jsx';
 import { obtenerOferta } from '../../../services/ofertasService.js';
 import { useEffect, useState } from 'react';
 import ModalValorar from '../../../components/ModalValorar.jsx';
+import ChatCandidatura from '../../../components/ChatCandidatura.jsx';
 
 export default function MisCandidaturas() {
   const peticion = usePeticion(misCandidaturas);
@@ -23,6 +24,7 @@ export default function MisCandidaturas() {
   useEffect(() => setDatos(peticion.datos), [peticion.datos]);
   const [proceso, setProceso] = useState(null);
   const [valorar, setValorar] = useState(null);
+  const [chat, setChat] = useState(null);
   // Tras valorar, todas las candidaturas de esa empresa muestran la valoración como pendiente
   const valorada = (empresaId) => setDatos((l) => l.map((c) => (c.empresa.id === empresaId ? { ...c, miValoracion: 'PENDIENTE' } : c)));
 
@@ -58,6 +60,9 @@ export default function MisCandidaturas() {
                   <p className="nota"><Icono nombre="capas" tamano={15} /> Fase actual del proceso: <strong>{c.faseActual.nombre}</strong> ({c.faseActual.orden} de {c.totalFases})</p>
                 )}
                 <div className="fila-botones">
+                  <Boton variante={c.mensajes.sinLeer ? 'primario' : 'fantasma'} tamano="pequeno" onClick={() => setChat(c)}>
+                    <Icono nombre="chat" tamano={15} /> {c.mensajes.sinLeer ? `${c.mensajes.sinLeer} ${c.mensajes.sinLeer === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : c.mensajes.total ? 'Ver mensajes' : 'Escribir a la empresa'}
+                  </Boton>
                   {c.totalFases > 0 && <Boton variante="fantasma" tamano="pequeno" onClick={() => setProceso(c)}><Icono nombre="capas" tamano={15} /> Ver el proceso de selección</Boton>}
                   {c.estado === 'ACEPTADA' && !c.miValoracion && (
                     <Boton variante="secundario" tamano="pequeno" onClick={() => setValorar(c.empresa)}><Icono nombre="estrella" tamano={15} /> Valorar {c.empresa.nombre}</Boton>
@@ -76,6 +81,10 @@ export default function MisCandidaturas() {
           <Link to="/ofertas" className="boton boton--primario">Buscar ofertas</Link>
         </div>
       ))}
+      {chat && (
+        <ChatCandidatura candidaturaId={chat.id} titulo={`Chat · ${chat.empresa.nombre}`} onCerrar={() => setChat(null)}
+          onLeidos={() => setDatos((l) => l?.map((x) => (x.id === chat.id ? { ...x, mensajes: { ...x.mensajes, sinLeer: 0 } } : x)))} />
+      )}
       {proceso && <ModalProceso candidatura={proceso} onCerrar={() => setProceso(null)} />}
       {valorar && <ModalValorar empresa={valorar} onCerrar={() => setValorar(null)} onValorada={() => { valorada(valorar.id); setValorar(null); }} />}
     </>

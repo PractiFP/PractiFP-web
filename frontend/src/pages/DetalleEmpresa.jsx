@@ -58,7 +58,7 @@ export default function DetalleEmpresa() {
               <Suspense fallback={<Cargando texto="Cargando el mapa…" />}>
                 <MapaUbicacion latitud={e.latitud} longitud={e.longitud} alto={220} />
               </Suspense>
-              <Link to="/empresas" className="boton boton--secundario boton--pequeno"><Icono nombre="ubicacion" tamano={15} /> Ver el mapa de empresas</Link>
+              <Link to={`/empresas?empresa=${e.id}`} className="boton boton--secundario boton--pequeno"><Icono nombre="ubicacion" tamano={15} /> Ver en el mapa de empresas</Link>
             </div>
           )}
         </aside>

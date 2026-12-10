@@ -4,7 +4,9 @@
 .cabecera__nav { display: flex; gap: 4px; flex: 1; }
 .cabecera__nav-invitado { display: none; }
 .cabecera__acciones { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.cabecera__usuario { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; }
+.cabecera__usuario { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--fg); text-decoration: none; padding: 4px 10px 4px 4px; border-radius: 999px; transition: background .15s; }
+.cabecera__usuario:hover { background: var(--surface-2); color: var(--primary); }
+.cabecera__usuario:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .boton.cabecera__menu { display: none; }
 @media (max-width: 860px) {
   .cabecera__fila { gap: 10px; }
@@ -86,6 +88,10 @@
 .avatar--alumno { background: #0E5E5B; }
 .avatar--empresa { background: #7A4A08; }
 .avatar--admin { background: var(--fg); color: var(--bg); }
+.avatar--foto { object-fit: cover; background: var(--surface-2); }
+
+/* Número de mensajes sin leer */
+.insignia-avisos { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: .72rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 
 /* ---------- Avisos ---------- */
 .aviso { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--fg); font-size: .92rem; }
@@ -117,6 +123,28 @@
 .modal { background: var(--surface); border-radius: var(--r); width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgb(0 0 0 / .3); }
 .modal:focus { outline: none; }
 .modal--grande { width: min(900px, 100%); }
+.modal--chat { width: min(620px, 100%); height: min(700px, calc(100dvh - 32px)); overflow: hidden; gap: 12px; }
+
+/* ---------- Chat de candidaturas ---------- */
+.chat__contexto { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.chat__contexto div { display: flex; flex-direction: column; min-width: 0; }
+.chat__mensajes { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r); background: var(--surface-2); overscroll-behavior: contain; }
+.chat__vacio { margin: auto; max-width: 34ch; text-align: center; color: var(--muted); font-size: .9rem; }
+.chat__bloque { display: flex; flex-direction: column; }
+.chat__dia { align-self: center; margin: 8px 0 4px; font-size: .75rem; font-weight: 600; color: var(--muted); }
+.chat__dia::first-letter { text-transform: uppercase; }
+.chat__burbuja { align-self: flex-start; max-width: 80%; padding: 8px 12px 6px; border-radius: 12px 12px 12px 3px; background: var(--surface); border: 1px solid var(--line); }
+.chat__burbuja p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat__burbuja--mia { align-self: flex-end; border-radius: 12px 12px 3px 12px; background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.chat__hora { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 2px; font-size: .7rem; opacity: .75; font-variant-numeric: tabular-nums; }
+.chat__leido { color: var(--accent); }
+.chat__escribir { display: flex; gap: 8px; align-items: flex-end; }
+.chat__escribir textarea.entrada { resize: none; flex: 1; min-height: 44px; height: 64px; }
+.chat__escribir .boton--icono { width: 44px; height: 44px; flex: none; }
+@media (max-width: 520px) {
+  .modal--chat { height: calc(100dvh - 16px); padding: 16px; }
+  .chat__burbuja { max-width: 90%; }
+}
 .modal__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .modal__texto { display: flex; flex-direction: column; gap: 8px; }
 .modal__acciones { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }

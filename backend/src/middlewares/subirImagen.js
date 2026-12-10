@@ -1,4 +1,4 @@
-// Subida de la imagen de un proyecto: JPG, PNG o WebP de 2 MB como máximo.
+// Subida de una imagen (proyecto o foto de perfil): JPG, PNG o WebP de 2 MB como máximo.
 // El archivo se recibe en memoria y solo se guarda después de validarlo.
 import multer from 'multer';
 import { IMAGEN_TAMANO_MAX, IMAGEN_TIPOS } from '../config/archivos.js';

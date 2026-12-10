@@ -1,4 +1,4 @@
-// Dónde se guardan los archivos subidos (currículums e imágenes de proyectos).
+// Dónde se guardan los archivos subidos (currículums, imágenes de proyectos y fotos de perfil).
 // Ninguno se sirve de forma pública directamente: siempre pasan por la API.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +16,7 @@ export const ALMACEN = process.env.ALMACEN_ARCHIVOS === 'bd' ? 'bd' : 'disco';
 export const DIR_UPLOADS = process.env.UPLOADS_DIR ? path.resolve(process.env.UPLOADS_DIR) : path.join(raiz, 'uploads');
 export const DIR_CV = path.join(DIR_UPLOADS, 'cv');
 export const DIR_PROYECTOS = path.join(DIR_UPLOADS, 'proyectos');
+export const DIR_FOTOS = path.join(DIR_UPLOADS, 'fotos');
 
 // 4 MB: Vercel no admite peticiones de más de 4,5 MB
 export const CV_TAMANO_MAX = 4 * 1024 * 1024;

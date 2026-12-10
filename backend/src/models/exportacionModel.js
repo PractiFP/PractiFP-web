@@ -53,6 +53,16 @@ export async function alumno(alumnoId) {
       WHERE v.alumno_id = ? ORDER BY v.fecha DESC`,
     [alumnoId]
   );
+  // Solo los mensajes que ha escrito el propio alumno
+  const mensajes = await query(
+    `SELECT o.titulo AS oferta, e.nombre AS empresa, m.texto, m.fecha
+       FROM MENSAJES m
+       JOIN CANDIDATURAS c ON c.id = m.candidatura_id
+       JOIN OFERTAS o ON o.id = c.oferta_id
+       JOIN EMPRESAS e ON e.id = o.empresa_id
+      WHERE c.alumno_id = ? AND m.autor = 'ALUMNO' ORDER BY m.fecha`,
+    [alumnoId]
+  );
   return {
     perfil: perfil ? { ...perfil, tieneCv: Boolean(perfil.tieneCv) } : null,
     tecnologias,
@@ -60,6 +70,7 @@ export async function alumno(alumnoId) {
     candidaturas,
     favoritos,
     valoracionesEscritas: valoraciones,
+    mensajesEnviados: mensajes,
   };
 }
 
@@ -77,9 +88,19 @@ export async function empresa(empresaId) {
       WHERE o.empresa_id = ? ORDER BY o.fecha_publicacion DESC`,
     [empresaId]
   );
+  // Solo los mensajes que ha escrito la propia empresa (sin datos de los alumnos)
+  const mensajes = await query(
+    `SELECT o.titulo AS oferta, m.texto, m.fecha
+       FROM MENSAJES m
+       JOIN CANDIDATURAS c ON c.id = m.candidatura_id
+       JOIN OFERTAS o ON o.id = c.oferta_id
+      WHERE o.empresa_id = ? AND m.autor = 'EMPRESA' ORDER BY m.fecha`,
+    [empresaId]
+  );
   return {
     perfil: perfil ? { ...perfil, verificada: Boolean(perfil.verificada) } : null,
     ofertas: ofertas.map((o) => ({ ...o, remunerada: Boolean(o.remunerada), activa: Boolean(o.activa) })),
+    mensajesEnviados: mensajes,
   };
 }
 

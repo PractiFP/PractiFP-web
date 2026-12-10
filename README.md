@@ -97,10 +97,17 @@ Deberías ver `Conectado a MariaDB ...`. Comprueba en el navegador: <http://loca
 - Se sirven únicamente por `GET /api/alumnos/:id/cv` tras comprobar el permiso. Al reemplazar o eliminar un currículum se borra el archivo anterior.
 - Con `ALMACEN_ARCHIVOS=bd` (por ejemplo, en Vercel, que no tiene disco permanente) los currículums y las imágenes se guardan en la tabla `ARCHIVOS` de la base de datos en lugar de en carpetas.
 - Las imágenes del portfolio se guardan en `backend/uploads/proyectos` (JPG, PNG o WebP de hasta 2 MB, comprobando la firma del archivo). Son públicas a través de `GET /api/proyectos/:id/imagen`. Al reemplazarlas, quitarlas o borrar el proyecto se elimina el archivo.
+- Las fotos de perfil (alumnos) y los logos (empresas) se guardan en `backend/uploads/fotos`. El navegador las recorta o encaja en un cuadrado de 512 px antes de subirlas, y el backend vuelve a comprobar el tipo y la firma (JPG, PNG o WebP de hasta 2 MB). Se sirven por `GET /api/fotos/:nombre`; el nombre es aleatorio y cambia con cada foto, así que se pueden guardar en caché. Al cambiar o quitar la foto, o al eliminar la cuenta, se borra el archivo.
 
 ## Mapa
 
 El mapa de empresas usa **Leaflet** con las teselas de **OpenStreetMap** (`tile.openstreetmap.org`), por lo que necesita conexión a Internet. Leaflet se descarga solo en las páginas que muestran un mapa. Las empresas sin coordenadas no aparecen en el mapa (se avisa debajo).
+
+Pulsar una tarjeta del listado muestra esa empresa en el mapa. El botón «Ver en el mapa de empresas» de cada ficha abre `/empresas?empresa=<id>`, con el mapa ya centrado en ella. Se puede hacer zoom con los botones, la rueda del ratón, doble clic o pellizcando con dos dedos en el móvil.
+
+## Chat con los candidatos
+
+Cada candidatura tiene su propia conversación entre la empresa de la oferta y el alumno (tabla `MENSAJES`). La empresa la abre con el icono de chat de la lista de **Candidatos** y el alumno desde **Mis candidaturas**. Mientras el chat está abierto se consultan los mensajes nuevos cada 5 segundos, y el menú del panel muestra cuántos mensajes hay sin leer. Nadie más puede leer la conversación.
 
 ### 3. Configurar y arrancar el frontend
 
@@ -357,6 +364,9 @@ Las rutas privadas necesitan la cabecera `Authorization: Bearer <token>`.
 | GET | `/api/empresas/yo/candidaturas` | Empresa | Candidatos de sus ofertas (`?oferta=&estado=`) con coincidencia de tecnologías |
 | PATCH | `/api/candidaturas/:id/estado` | Empresa propietaria | Cambiar el estado (`ENVIADA`, `REVISADA`, `ENTREVISTA`, `ACEPTADA`, `RECHAZADA`) |
 | PATCH | `/api/candidaturas/:id/fase` | Empresa propietaria | Indicar la fase del proceso en la que está el candidato (`{ faseId }` o `null`) |
+| GET | `/api/candidaturas/:id/mensajes` | Alumno o empresa de la candidatura | Conversación del chat (`?desde=<id>` para recibir solo los nuevos); marca como leídos los mensajes recibidos |
+| POST | `/api/candidaturas/:id/mensajes` | Alumno o empresa de la candidatura | Enviar un mensaje (`{ texto }`, hasta 2000 caracteres) |
+| GET | `/api/candidaturas/mensajes/sin-leer` | Alumno o empresa | Número de mensajes sin leer en todas sus candidaturas |
 | GET | `/api/alumnos/yo/proyectos` | Alumno | Sus proyectos del portfolio |
 | POST | `/api/alumnos/yo/proyectos` | Alumno | Crear un proyecto (multipart: `titulo`, `descripcion`, `urlGithub`, `urlDemo`, `fechaCreacion`, `tecnologias` en JSON e `imagen` opcional JPG/PNG/WebP ≤ 2 MB) |
 | PUT / DELETE | `/api/proyectos/:id` | Alumno propietario | Editar (mismos campos; `quitarImagen=true` elimina la imagen) / eliminar |
@@ -377,6 +387,8 @@ Las rutas privadas necesitan la cabecera `Authorization: Bearer <token>`.
 Cuando un alumno consulta `/api/ofertas` o `/api/ofertas/:id`, cada oferta incluye además `esFavorita` y `miEstado` (estado de su candidatura); el detalle incluye `miCandidatura`. El detalle de una oferta incluye siempre sus `fases` y `resumenFases` (número de fases y duración mínima y máxima en días).
 | PUT | `/api/cuenta/email` | Con sesión | Cambiar el correo (`{ email, password }`) |
 | PUT | `/api/cuenta/password` | Con sesión | Cambiar la contraseña (`{ actual, nueva }`); devuelve un `token` nuevo y cierra las demás sesiones |
+| PUT / DELETE | `/api/cuenta/foto` | Con sesión | Poner o cambiar la foto de perfil o el logo (multipart: `imagen` JPG/PNG/WebP ≤ 2 MB) / quitarla; devuelven la sesión actualizada |
+| GET | `/api/fotos/:nombre` | Público | Foto de perfil o logo |
 | GET | `/api/cuenta/datos` | Con sesión | Todos los datos de la cuenta (descarga JSON) |
 | DELETE | `/api/cuenta` | Con sesión | Eliminar la cuenta y todos sus datos (`{ password }`) |
 | POST | `/api/auth/recuperar` | Público | Enviar el enlace para cambiar la contraseña (`{ email }`) |

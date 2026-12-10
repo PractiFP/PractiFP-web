@@ -15,6 +15,7 @@ import Cargando from '../../../components/Cargando.jsx';
 import MensajeError from '../../../components/MensajeError.jsx';
 import BotonVerCv from '../../../components/BotonVerCv.jsx';
 import ModalConfirmar from '../../../components/ModalConfirmar.jsx';
+import FotoPerfil from '../../../components/FotoPerfil.jsx';
 
 const ESQUEMA = {
   nombre: [reglas.requerido(), reglas.longitudMax(80)],
@@ -79,6 +80,8 @@ function Formulario({ perfil, ciclos }) {
         </div>
         <Link to={`/alumnos/${perfil.id}`} className="boton boton--secundario"><Icono nombre="ojo" tamano={16} /> Ver perfil público</Link>
       </div>
+
+      <FotoPerfil />
 
       <form className="tarjeta formulario" onSubmit={guardar} noValidate>
         <div className="rejilla-2">

@@ -8,7 +8,7 @@ const COLUMNAS = `
   o.id, o.titulo, o.descripcion, o.localidad, o.modalidad, o.remunerada, o.salario, o.plazas,
   o.fecha_publicacion AS fechaPublicacion, o.fecha_limite AS fechaLimite, o.activa, ${ABIERTA} AS abierta,
   c.id AS cicloId, c.codigo AS cicloCodigo, c.nombre AS cicloNombre,
-  e.id AS empresaId, e.nombre AS empresaNombre, e.localidad AS empresaLocalidad, e.verificada AS empresaVerificada`;
+  e.id AS empresaId, e.nombre AS empresaNombre, e.localidad AS empresaLocalidad, e.verificada AS empresaVerificada, u.foto AS empresaFoto`;
 
 const DESDE = `
   FROM OFERTAS o
@@ -22,7 +22,7 @@ function aOferta(f) {
     remunerada: Boolean(f.remunerada), salario: f.salario, plazas: f.plazas,
     fechaPublicacion: f.fechaPublicacion, fechaLimite: f.fechaLimite, activa: Boolean(f.activa), abierta: Boolean(f.abierta),
     ciclo: { id: f.cicloId, codigo: f.cicloCodigo, nombre: f.cicloNombre },
-    empresa: { id: f.empresaId, nombre: f.empresaNombre, localidad: f.empresaLocalidad, verificada: Boolean(f.empresaVerificada) },
+    empresa: { id: f.empresaId, nombre: f.empresaNombre, localidad: f.empresaLocalidad, verificada: Boolean(f.empresaVerificada), foto: f.empresaFoto ?? null },
   };
 }
 

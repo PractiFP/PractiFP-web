@@ -40,6 +40,7 @@ CREATE TABLE USUARIOS (
   fecha_registro  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   privacidad_aceptada DATETIME NULL,              -- cuándo aceptó la política de privacidad al registrarse
   sesiones_desde  INT UNSIGNED NULL,              -- segundos Unix: los tokens emitidos antes ya no valen (cambio de contraseña)
+  foto            VARCHAR(100) NULL,              -- nombre del archivo de la foto de perfil (foto_…), si tiene
   CONSTRAINT uq_usuarios_email UNIQUE (email)
 ) ENGINE=InnoDB;
 
@@ -152,6 +153,18 @@ CREATE TABLE CANDIDATURAS (
   CONSTRAINT fk_cand_fase   FOREIGN KEY (fase_actual_id) REFERENCES FASES_SELECCION(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
+-- Chat entre la empresa y el alumno de una candidatura
+CREATE TABLE MENSAJES (
+  id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  candidatura_id  INT UNSIGNED NOT NULL,
+  autor           ENUM('ALUMNO','EMPRESA') NOT NULL,   -- quién lo escribe
+  texto           VARCHAR(2000) NOT NULL,
+  fecha           DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- en UTC (la API la envía en formato ISO)
+  leido           BOOLEAN      NOT NULL DEFAULT FALSE,  -- lo ha leído el destinatario
+  INDEX ix_mensajes_candidatura (candidatura_id, id),
+  CONSTRAINT fk_mensajes_cand FOREIGN KEY (candidatura_id) REFERENCES CANDIDATURAS(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 CREATE TABLE FAVORITOS (
   alumno_id      INT UNSIGNED NOT NULL,
   oferta_id      INT UNSIGNED NOT NULL,
@@ -209,7 +222,7 @@ CREATE TABLE VALORACIONES (
 -- ---------------------------------------------------------------------
 
 CREATE TABLE ARCHIVOS (
-  nombre     VARCHAR(100) PRIMARY KEY,          -- nombre generado por el servidor (cv_… o proyecto_…)
+  nombre     VARCHAR(100) PRIMARY KEY,          -- nombre generado por el servidor (cv_…, proyecto_… o foto_…)
   tipo       VARCHAR(50)  NOT NULL,             -- tipo MIME
   contenido  LONGBLOB     NOT NULL,
   tamano     INT UNSIGNED NOT NULL,
