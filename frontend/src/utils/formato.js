@@ -34,7 +34,8 @@ export const textoSalario = (oferta) =>
 export const textoPlazas = (n) => `${n} ${n === 1 ? 'plaza' : 'plazas'}`;
 
 // Color estable para el logotipo de cada empresa
-const COLORES_EMPRESA = ['#0E5E5B', '#B4532A', '#2E5AAC', '#7A4FA0', '#3F7D3A', '#A23B5B', '#8A6A12', '#24707F'];
+// Tonos derivados del verde petróleo y el ámbar de la marca; todos con contraste AA para texto blanco
+const COLORES_EMPRESA = ['#0E5E5B', '#7A4A08', '#1F4E5F', '#3D5A40', '#5C4A2E', '#2F6B66', '#8A5A0B', '#33504D'];
 export const colorEmpresa = (id) => COLORES_EMPRESA[(Number(id) || 0) % COLORES_EMPRESA.length];
 
 export const ESTADOS_CANDIDATURA = [

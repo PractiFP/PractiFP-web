@@ -42,7 +42,7 @@
 .tarjeta { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; min-width: 0; }
 .tarjeta__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 
-.pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+.pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-sm); font-size: .74rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 .pastilla::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .pastilla--ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
 .pastilla--error { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
@@ -84,7 +84,7 @@
 /* ---------- Avatar ---------- */
 .avatar { display: inline-grid; place-items: center; border-radius: 50%; font-weight: 700; color: #fff; flex: none; line-height: 1; }
 .avatar--alumno { background: #0E5E5B; }
-.avatar--empresa { background: #2E5AAC; }
+.avatar--empresa { background: #7A4A08; }
 .avatar--admin { background: var(--fg); color: var(--bg); }
 
 /* ---------- Avisos ---------- */
@@ -92,14 +92,14 @@
 .aviso > .icono { color: var(--warn); flex: none; margin-top: 2px; }
 
 .toast-zona { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 100; width: max-content; max-width: calc(100% - 32px); }
-.toast { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; box-shadow: var(--shadow); animation: aparecer .2s ease-out; }
+.toast { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: var(--r); background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; box-shadow: var(--shadow); animation: aparecer .2s ease-out; }
 .toast--error { background: var(--bad); color: #fff; }
 @keyframes aparecer { from { transform: translateY(8px); opacity: 0; } }
 
 /* ---------- Estados de candidatura ---------- */
-.estado { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.estado { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-sm); font-size: .72rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
 .estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.estado--enviada { color: var(--info); background: color-mix(in srgb, var(--info) 13%, transparent); }
+.estado--enviada { color: var(--muted); background: color-mix(in srgb, var(--muted) 13%, transparent); }
 .estado--revisada { color: var(--primary); background: color-mix(in srgb, var(--primary) 13%, transparent); }
 .estado--entrevista { color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, transparent); }
 .estado--aceptada { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
@@ -114,7 +114,7 @@
 
 /* ---------- Modal ---------- */
 .modal-fondo { position: fixed; inset: 0; z-index: 90; background: rgb(6 18 17 / .55); display: grid; place-items: center; padding: 16px; }
-.modal { background: var(--surface); border-radius: 14px; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgb(0 0 0 / .3); }
+.modal { background: var(--surface); border-radius: var(--r); width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgb(0 0 0 / .3); }
 .modal:focus { outline: none; }
 .modal--grande { width: min(900px, 100%); }
 .modal__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -125,7 +125,7 @@
 /* ---------- Insignias, nivel y ciclo ---------- */
 .insignia { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
 .insignia--verificada { color: var(--primary); }
-.ciclo { display: inline-block; font-family: var(--f-mono); font-size: .74rem; font-weight: 600; background: var(--fg); color: var(--bg); border-radius: 4px; padding: 2px 7px; vertical-align: 1px; }
+.ciclo { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .03em; background: transparent; color: var(--fg); border: 1px solid var(--fg); border-radius: var(--r-sm); padding: 1px 6px; vertical-align: 1px; }
 .nivel { display: inline-flex; align-items: center; gap: 8px; }
 .nivel__texto { font-size: .82rem; color: var(--muted); }
 .nivel__barras { display: inline-flex; gap: 3px; }
@@ -153,7 +153,7 @@
 .metadatos--columna { flex-direction: column; gap: 10px; }
 .lista-tecnologias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px; }
 .lista-tecnologias li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
-.logo-empresa { width: 72px; height: 72px; border-radius: 14px; background: var(--primary); color: var(--primary-fg); display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; flex: none; }
+.logo-empresa { width: 72px; height: 72px; border-radius: var(--r); background: var(--primary); color: var(--primary-fg); display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; flex: none; }
 .detalle { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
 @media (max-width: 860px) { .detalle { grid-template-columns: 1fr; } }
 .nota .icono { vertical-align: -3px; }

@@ -9,9 +9,9 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
-h1 { font-size: clamp(1.8rem, 4.2vw, 3rem); font-weight: 800; }
-h2 { font-size: 1.3rem; font-weight: 700; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+h2 { font-size: 1.2rem; font-weight: 600; }
 p { margin: 0; }
 a { color: var(--primary); }
 img { max-width: 100%; }

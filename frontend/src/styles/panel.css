@@ -30,8 +30,8 @@
 
 .barras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .barras li { display: grid; grid-template-columns: 112px minmax(0, 1fr) 28px; gap: 10px; align-items: center; }
-.barras__pista { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
-.barras__valor { display: block; height: 100%; border-radius: 5px; background: currentColor; padding: 0; }
+.barras__pista { height: 8px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.barras__valor { display: block; height: 100%; border-radius: 2px; background: currentColor; padding: 0; }
 .barras__valor::before { display: none; }
 .barras__n { font-family: var(--f-mono); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -59,7 +59,7 @@
 .pestanas button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
 .pestanas button:hover { color: var(--fg); }
 .pestanas button.activa { color: var(--primary); border-bottom-color: var(--primary); }
-.pestanas__n { font-size: .74rem; background: var(--surface-2); color: var(--fg); border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums; }
+.pestanas__n { font-size: .74rem; background: var(--surface-2); color: var(--fg); border-radius: var(--r-sm); padding: 1px 8px; font-variant-numeric: tabular-nums; }
 .lista-moderacion { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .lista-moderacion__cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .avisos-admin { display: flex; flex-direction: column; gap: 8px; }
