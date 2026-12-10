@@ -17,3 +17,17 @@ export const CAPA_OSM = {
 
 // Centro aproximado de la península para cuando no hay empresas
 export const CENTRO_ESPANA = [40.2, -3.7];
+
+/**
+ * Formas de hacer zoom en todos los mapas: botones, rueda del ratón (o gesto del trackpad),
+ * doble clic y pellizco con dos dedos en pantallas táctiles.
+ */
+export const OPCIONES_ZOOM = {
+  scrollWheelZoom: true,
+  wheelPxPerZoomLevel: 90, // algo más suave que el valor por defecto con trackpads
+  doubleClickZoom: true,
+  touchZoom: true,
+  dragging: true,
+  zoomSnap: 0.5,
+  zoomDelta: 1,
+};

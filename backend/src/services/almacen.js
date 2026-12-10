@@ -4,10 +4,10 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { mkdir, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
 import { query } from '../config/db.js';
-import { ALMACEN, DIR_CV, DIR_PROYECTOS } from '../config/archivos.js';
+import { ALMACEN, DIR_CV, DIR_FOTOS, DIR_PROYECTOS } from '../config/archivos.js';
 
 const TIPOS = { '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
-const carpeta = (nombre) => (nombre.startsWith('cv_') ? DIR_CV : DIR_PROYECTOS);
+const carpeta = (nombre) => (nombre.startsWith('cv_') ? DIR_CV : nombre.startsWith('foto_') ? DIR_FOTOS : DIR_PROYECTOS);
 // path.basename impide salir de la carpeta con "../"
 const rutaEnDisco = (nombre) => path.join(carpeta(nombre), path.basename(nombre));
 
@@ -47,7 +47,7 @@ export async function borrar(nombre) {
 /** Vacía las carpetas de archivos (solo en modo disco; en modo bd la tabla se recrea con el esquema). */
 export async function vaciarDisco() {
   if (ALMACEN === 'bd') return;
-  for (const dir of [DIR_CV, DIR_PROYECTOS]) {
+  for (const dir of [DIR_CV, DIR_PROYECTOS, DIR_FOTOS]) {
     await mkdir(dir, { recursive: true });
     for (const f of await readdir(dir)) if (!f.startsWith('.')) await rm(path.join(dir, f));
   }

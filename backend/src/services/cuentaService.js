@@ -1,10 +1,12 @@
-// Datos de acceso de la cuenta (correo y contraseña) y derechos del RGPD:
+// Datos de acceso de la cuenta (correo, contraseña y foto de perfil) y derechos del RGPD:
 // descargar todos los datos propios y eliminar la cuenta.
 import bcrypt from 'bcryptjs';
 import { HttpError } from '../utils/HttpError.js';
 import { validar, reglas, limpiar } from '../utils/validadores.js';
 import { PASSWORD_MIN, firmarToken } from './authService.js';
 import * as almacen from './almacen.js';
+import { esImagenValida } from '../utils/imagen.js';
+import { IMAGEN_TIPOS } from '../config/archivos.js';
 import * as Usuario from '../models/usuarioModel.js';
 import * as Exportacion from '../models/exportacionModel.js';
 
@@ -49,6 +51,44 @@ export async function cambiarPassword(usuarioId, cuerpo = {}) {
   return { token: firmarToken(sesion) };
 }
 
+/**
+ * Pone o cambia la foto de perfil (alumnos y empresas). Devuelve la sesión actualizada.
+ * La foto anterior se borra después de guardar la nueva.
+ */
+export async function cambiarFoto(usuarioId, archivo) {
+  if (!archivo) throw new HttpError(400, 'Elige una imagen.', { imagen: 'Elige una imagen.' });
+  if (!esImagenValida(archivo.buffer)) throw new HttpError(400, 'El archivo no es una imagen válida.', { imagen: 'El archivo no es una imagen válida.' });
+  const anterior = await Usuario.obtenerFoto(usuarioId);
+  const nombre = almacen.nombreNuevo(`foto_${usuarioId}`, IMAGEN_TIPOS[archivo.mimetype]);
+  await almacen.guardar(nombre, archivo.buffer);
+  try {
+    await Usuario.guardarFoto(usuarioId, nombre);
+  } catch (err) {
+    await almacen.borrar(nombre);
+    throw err;
+  }
+  await almacen.borrar(anterior).catch(() => {});
+  return Usuario.obtenerSesion(usuarioId);
+}
+
+/** Quita la foto de perfil. Devuelve la sesión actualizada. */
+export async function quitarFoto(usuarioId) {
+  const anterior = await Usuario.obtenerFoto(usuarioId);
+  if (anterior) {
+    await Usuario.guardarFoto(usuarioId, null);
+    await almacen.borrar(anterior).catch(() => {});
+  }
+  return Usuario.obtenerSesion(usuarioId);
+}
+
+/** Foto de perfil pública por su nombre (los nombres son aleatorios y cambian con cada foto). */
+export async function leerFoto(nombre) {
+  if (!/^foto_\d+_[0-9a-f]{16}\.(jpg|png|webp)$/.test(nombre)) throw new HttpError(404, 'No se ha encontrado la imagen.');
+  const archivo = await almacen.leer(nombre);
+  if (!archivo) throw new HttpError(404, 'No se ha encontrado la imagen.');
+  return archivo;
+}
+
 /** Todos los datos del usuario en un objeto (se descarga como JSON). */
 export async function exportarDatos(usuario) {
   const datos = {
@@ -73,6 +113,8 @@ export async function eliminarCuenta(usuario, cuerpo = {}) {
   }
 
   const archivos = usuario.rol === 'ALUMNO' ? await Exportacion.archivosDeAlumno(usuario.alumnoId) : [];
+  const foto = await Usuario.obtenerFoto(usuario.id);
+  if (foto) archivos.push(foto);
   await Usuario.eliminar(usuario.id);
   // Los archivos se borran después: si fallara, la cuenta ya no existe y no quedan enlazados a nadie
   for (const nombre of archivos) {

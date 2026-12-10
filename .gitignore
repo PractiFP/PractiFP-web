@@ -16,6 +16,7 @@ build/
 # Archivos subidos por los usuarios
 backend/uploads/cv/*
 backend/uploads/proyectos/*
+backend/uploads/fotos/*
 !backend/uploads/**/.gitkeep
 
 # Sistema y editores

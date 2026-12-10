@@ -13,6 +13,7 @@ import Cargando from '../../../components/Cargando.jsx';
 import MensajeError from '../../../components/MensajeError.jsx';
 import InsigniaVerificada from '../../../components/InsigniaVerificada.jsx';
 import { MapaUbicacion } from '../../../components/mapa/index.js';
+import FotoPerfil from '../../../components/FotoPerfil.jsx';
 
 const ESQUEMA = {
   nombre: [reglas.requerido(), reglas.longitudMax(150)],
@@ -72,6 +73,8 @@ function Formulario({ perfil }) {
         </div>
         <Link to={`/empresas/${perfil.id}`} className="boton boton--secundario"><Icono nombre="ojo" tamano={16} /> Ver ficha pública</Link>
       </div>
+
+      <FotoPerfil />
 
       <form className="tarjeta formulario" onSubmit={guardar} noValidate>
         <div className="rejilla-2">

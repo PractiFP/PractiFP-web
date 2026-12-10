@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { usePeticion } from '../hooks/usePeticion.js';
 import { perfilPublico } from '../services/alumnosService.js';
-import { textoCurso, iniciales } from '../utils/formato.js';
+import { textoCurso } from '../utils/formato.js';
+import Avatar from '../components/Avatar.jsx';
 import Cargando from '../components/Cargando.jsx';
 import MensajeError from '../components/MensajeError.jsx';
 import Icono from '../components/Icono.jsx';
@@ -31,7 +32,7 @@ export default function PerfilAlumno() {
       <BotonVolver />
       <section className="tarjeta perfil">
         <div className="perfil__cabecera">
-          <span className="avatar avatar--alumno perfil__avatar" aria-hidden="true">{iniciales(nombre)}</span>
+          <Avatar usuario={{ rol: 'ALUMNO', nombre, foto: a.foto }} tamano={88} className="perfil__avatar" />
           <div className="perfil__datos">
             <h1>{nombre}</h1>
             {a.ciclo && <p className="perfil__ciclo"><span className="ciclo">{a.ciclo.codigo}</span> {a.ciclo.nombre}{a.curso ? ` · ${textoCurso(a.curso)}` : ''}</p>}

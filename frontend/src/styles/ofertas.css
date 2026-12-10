@@ -16,6 +16,7 @@
 .icono-verificada { color: var(--primary); }
 .sin-verificar { font-size: .74rem; font-weight: 600; color: var(--muted); }
 .logo-empresa { color: #fff; }
+.logo-empresa--foto { object-fit: contain; background: #fff; border: 1px solid var(--line); }
 
 .etiquetas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .etiqueta { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: var(--r-sm); font-size: .78rem; font-weight: 600; background: var(--primary-soft); color: var(--primary); border: 1px solid transparent; }
@@ -127,6 +128,9 @@
 .tabla--candidatos .enlace-fuerte { white-space: nowrap; }
 .tabla--candidatos td:nth-child(2) { min-width: 170px; }
 .tabla--candidatos th, .tabla--candidatos td { padding-inline: 10px; }
+.boton-chat { position: relative; }
+.boton-chat--avisos { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.boton-chat .insignia-avisos { position: absolute; top: -7px; right: -7px; }
 
 /* ---------- Proceso de selección ---------- */
 .linea-tiempo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
@@ -179,6 +183,8 @@
 .lista-empresas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .lista-empresas .boton { align-self: flex-start; }
 .tarjeta-empresa--activa { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.tarjeta-empresa--pulsable { cursor: pointer; }
+.tarjeta-empresa--pulsable:active { transform: scale(.995); }
 @media (max-width: 900px) {
   .empresas-mapa { grid-template-columns: 1fr; }
   .empresas-mapa__mapa { position: static; height: 380px; order: -1; }

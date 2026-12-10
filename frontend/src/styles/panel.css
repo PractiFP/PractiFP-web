@@ -1,7 +1,9 @@
 /* ---------- Paneles privados ---------- */
 .panel { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; padding-block: 28px 48px; align-items: start; }
 .panel__lateral { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.panel__quien { display: flex; gap: 10px; align-items: center; padding: 4px 10px 16px; border-bottom: 1px solid var(--line); }
+.panel__quien { display: flex; gap: 10px; align-items: center; padding: 6px 10px 16px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; border-radius: var(--r-sm) var(--r-sm) 0 0; }
+.panel__quien:hover { background: var(--surface-2); }
+.panel__quien:hover strong { color: var(--primary); }
 .panel__quien div { display: flex; flex-direction: column; min-width: 0; }
 .panel__quien strong { font-size: .92rem; overflow-wrap: anywhere; }
 .panel__quien div span { font-size: .78rem; color: var(--muted); }
@@ -9,6 +11,7 @@
 .panel__menu a, .panel__menu button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; background: none; border-radius: var(--r-sm); color: var(--muted); font-weight: 500; text-decoration: none; cursor: pointer; text-align: left; white-space: nowrap; }
 .panel__menu a:hover, .panel__menu button:hover { background: var(--surface-2); color: var(--fg); }
 .panel__menu a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.panel__menu .insignia-avisos { margin-left: auto; }
 .panel__contenido { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .panel__cabecera h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 @media (max-width: 860px) {

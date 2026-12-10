@@ -13,6 +13,9 @@ export class ApiError extends Error {
   }
 }
 
+/** URL pública de una foto de perfil (o null si no tiene). */
+export const urlFoto = (foto) => (foto ? `${BASE_URL}/fotos/${encodeURIComponent(foto)}` : null);
+
 export const EVENTO_SESION_CADUCADA = 'practifp:sesion-caducada';
 
 export function obtenerToken() {

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { RUTA_PANEL, NOMBRE_PANEL } from '../utils/rutas.js';
+import { RUTA_PANEL, NOMBRE_PANEL, RUTA_PERFIL } from '../utils/rutas.js';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
 import Icono from './Icono.jsx';
@@ -40,10 +40,10 @@ export default function Header() {
           )}
           {usuario && (
             <>
-              <span className="cabecera__usuario" title={usuario.email}>
+              <Link to={RUTA_PERFIL[usuario.rol]} className="cabecera__usuario" title={`${usuario.email} · Ir a mi perfil`} aria-label={`Mi perfil (${usuario.nombreCorto})`}>
                 <Avatar usuario={usuario} />
                 <span className="solo-escritorio">{usuario.nombreCorto}</span>
-              </span>
+              </Link>
               <button type="button" className="boton boton--fantasma boton--icono" onClick={cerrarSesion} aria-label="Cerrar sesión" title="Cerrar sesión">
                 <Icono nombre="salir" />
               </button>

@@ -1,4 +1,4 @@
-// Candidatos de las ofertas de la empresa: perfil, currículum y cambio de estado.
+// Candidatos de las ofertas de la empresa: perfil, currículum, cambio de estado y chat.
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useToast } from '../../../context/ToastContext.jsx';
@@ -10,6 +10,8 @@ import Cargando from '../../../components/Cargando.jsx';
 import MensajeError from '../../../components/MensajeError.jsx';
 import BotonVerCv from '../../../components/BotonVerCv.jsx';
 import Avatar from '../../../components/Avatar.jsx';
+import Icono from '../../../components/Icono.jsx';
+import ChatCandidatura from '../../../components/ChatCandidatura.jsx';
 
 export default function Candidatos() {
   const toast = useToast();
@@ -19,6 +21,7 @@ export default function Candidatos() {
   const candidatos = usePeticion((o) => candidatosEmpresa(consulta, o), [consulta]);
   const [lista, setLista] = useState(null);
   const [ocupada, setOcupada] = useState(null);
+  const [chat, setChat] = useState(null);
   useEffect(() => setLista(candidatos.datos), [candidatos.datos]);
 
   const filtrar = (clave, valor) => {
@@ -59,7 +62,7 @@ export default function Candidatos() {
     <>
       <div className="panel__cabecera">
         <h1>Candidatos</h1>
-        <p className="texto-suave">Revisa los perfiles y actualiza el estado de cada candidatura. El alumno verá el cambio en su panel.</p>
+        <p className="texto-suave">Revisa los perfiles, actualiza el estado de cada candidatura y escribe a tus candidatos por el chat. El alumno verá los cambios en su panel.</p>
       </div>
 
       <div className="fila-formulario">
@@ -85,7 +88,7 @@ export default function Candidatos() {
         <div className="tabla-contenedor">
           <table className="tabla tabla--candidatos">
             <thead>
-              <tr><th>Alumno</th><th>Oferta</th><th title="Tecnologías obligatorias de la oferta que conoce el alumno">Tecnologías</th><th>Inscripción</th><th>Estado y fase</th></tr>
+              <tr><th>Alumno</th><th>Oferta</th><th title="Tecnologías obligatorias de la oferta que conoce el alumno">Tecnologías</th><th>Inscripción</th><th>Estado y fase</th><th>Chat</th></tr>
             </thead>
             <tbody>
               {lista.map((c) => {
@@ -95,7 +98,7 @@ export default function Candidatos() {
                   <tr key={c.id}>
                     <td>
                       <div className="fila-centrada fila-centrada--arriba">
-                        <Avatar usuario={{ rol: 'ALUMNO', nombre }} tamano={32} />
+                        <Avatar usuario={{ rol: 'ALUMNO', nombre, foto: c.alumno.foto }} tamano={32} />
                         <div>
                           <Link to={`/alumnos/${c.alumno.id}`} className="enlace-fuerte">{nombre}</Link>
                           <div className="texto-suave texto-pequeno">{c.alumno.ciclo && <span className="ciclo">{c.alumno.ciclo}</span>} {c.alumno.localidad}</div>
@@ -123,6 +126,13 @@ export default function Candidatos() {
                         </select>
                       )}
                     </td>
+                    <td>
+                      <button type="button" className={`boton boton--icono boton-chat ${c.mensajes.sinLeer ? 'boton-chat--avisos' : 'boton--secundario'}`} onClick={() => setChat(c)}
+                        aria-label={`Chat con ${nombre}${c.mensajes.sinLeer ? ` (${c.mensajes.sinLeer} sin leer)` : ''}`} title={c.mensajes.total ? `Chat con ${nombre} · ${c.mensajes.total} ${c.mensajes.total === 1 ? 'mensaje' : 'mensajes'}` : `Escribir a ${nombre}`}>
+                        <Icono nombre="chat" />
+                        {c.mensajes.sinLeer > 0 && <span className="insignia-avisos" aria-hidden="true">{c.mensajes.sinLeer}</span>}
+                      </button>
+                    </td>
                   </tr>
                 );
               })}
@@ -132,6 +142,10 @@ export default function Candidatos() {
       ) : (
         <div className="vacio"><p>{params.toString() ? 'No hay candidaturas con estos filtros.' : 'Todavía no has recibido candidaturas.'}</p></div>
       ))}
+      {chat && (
+        <ChatCandidatura candidaturaId={chat.id} titulo={`Chat · ${chat.alumno.nombre} ${chat.alumno.apellidos}`} onCerrar={() => setChat(null)}
+          onLeidos={() => setLista((l) => l?.map((x) => (x.id === chat.id ? { ...x, mensajes: { ...x.mensajes, sinLeer: 0 } } : x)))} />
+      )}
     </>
   );
 }

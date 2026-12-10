@@ -7,6 +7,7 @@ import { query } from './db.js';
 const PASOS = [
   { tabla: 'USUARIOS', columna: 'privacidad_aceptada', sql: 'ALTER TABLE USUARIOS ADD COLUMN privacidad_aceptada DATETIME NULL' },
   { tabla: 'USUARIOS', columna: 'sesiones_desde', sql: 'ALTER TABLE USUARIOS ADD COLUMN sesiones_desde INT UNSIGNED NULL' },
+  { tabla: 'USUARIOS', columna: 'foto', sql: 'ALTER TABLE USUARIOS ADD COLUMN foto VARCHAR(100) NULL' },
   {
     tabla: 'RECUPERACIONES',
     sql: `CREATE TABLE RECUPERACIONES (
@@ -26,6 +27,19 @@ const PASOS = [
       n      INT UNSIGNED NOT NULL,
       hasta  DATETIME     NOT NULL,
       INDEX ix_intentos_hasta (hasta)
+    ) ENGINE=InnoDB`,
+  },
+  {
+    tabla: 'MENSAJES',
+    sql: `CREATE TABLE MENSAJES (
+      id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      candidatura_id  INT UNSIGNED NOT NULL,
+      autor           ENUM('ALUMNO','EMPRESA') NOT NULL,
+      texto           VARCHAR(2000) NOT NULL,
+      fecha           DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      leido           BOOLEAN      NOT NULL DEFAULT FALSE,
+      INDEX ix_mensajes_candidatura (candidatura_id, id),
+      CONSTRAINT fk_mensajes_cand FOREIGN KEY (candidatura_id) REFERENCES CANDIDATURAS(id) ON DELETE CASCADE
     ) ENGINE=InnoDB`,
   },
 ];

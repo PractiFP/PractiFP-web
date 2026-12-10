@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { marcador, CAPA_OSM, CENTRO_ESPANA } from './marcador.js';
+import { marcador, CAPA_OSM, CENTRO_ESPANA, OPCIONES_ZOOM } from './marcador.js';
 
 function AlPulsar({ onElegir }) {
   useMapEvents({ click: (e) => onElegir(Number(e.latlng.lat.toFixed(6)), Number(e.latlng.lng.toFixed(6))) });
@@ -19,7 +19,7 @@ export default function MapaUbicacion({ latitud, longitud, onElegir, alto = 260 
   const valida = Number.isFinite(latitud) && Number.isFinite(longitud) && Math.abs(latitud) <= 90 && Math.abs(longitud) <= 180;
   const posicion = valida ? [latitud, longitud] : null;
   return (
-    <MapContainer aria-label={onElegir ? 'Mapa: pulsa para elegir la ubicación de la empresa' : 'Mapa con la ubicación de la empresa'} center={posicion || CENTRO_ESPANA} zoom={posicion ? 14 : 5} className={`mapa ${onElegir ? 'mapa--elegir' : ''}`} style={{ height: alto }} scrollWheelZoom={false}>
+    <MapContainer aria-label={onElegir ? 'Mapa: pulsa para elegir la ubicación de la empresa' : 'Mapa con la ubicación de la empresa'} center={posicion || CENTRO_ESPANA} zoom={posicion ? 14 : 5} className={`mapa ${onElegir ? 'mapa--elegir' : ''}`} style={{ height: alto }} {...OPCIONES_ZOOM}>
       <TileLayer url={CAPA_OSM.url} attribution={CAPA_OSM.atribucion} />
       {posicion && <Marker position={posicion} icon={marcador(true)} interactive={false} keyboard={false} title="Ubicación de la empresa" alt="Ubicación de la empresa" />}
       <Centrar posicion={posicion} />

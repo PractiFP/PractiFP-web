@@ -33,7 +33,7 @@ export async function obtenerSesion(id) {
  */
 export async function leerSesion(id) {
   const [fila] = await query(
-    `SELECT u.id, u.email, u.rol, u.activo, u.fecha_registro AS fechaRegistro, u.sesiones_desde AS sesionesDesde,
+    `SELECT u.id, u.email, u.rol, u.activo, u.fecha_registro AS fechaRegistro, u.sesiones_desde AS sesionesDesde, u.foto,
             a.id AS alumnoId, a.nombre AS alumnoNombre, a.apellidos AS alumnoApellidos, c.codigo AS ciclo,
             e.id AS empresaId, e.nombre AS empresaNombre, e.verificada
        FROM USUARIOS u
@@ -45,7 +45,7 @@ export async function leerSesion(id) {
   );
   if (!fila) return null;
 
-  const sesion = { id: fila.id, email: fila.email, rol: fila.rol, activo: Boolean(fila.activo), fechaRegistro: fila.fechaRegistro };
+  const sesion = { id: fila.id, email: fila.email, rol: fila.rol, activo: Boolean(fila.activo), fechaRegistro: fila.fechaRegistro, foto: fila.foto ?? null };
   if (fila.rol === 'ALUMNO') {
     Object.assign(sesion, { nombre: `${fila.alumnoNombre} ${fila.alumnoApellidos}`, nombreCorto: fila.alumnoNombre, alumnoId: fila.alumnoId, ciclo: fila.ciclo });
   } else if (fila.rol === 'EMPRESA') {
@@ -59,6 +59,16 @@ export async function leerSesion(id) {
 export async function obtenerHash(id) {
   const [fila] = await query('SELECT password_hash AS hash FROM USUARIOS WHERE id = ?', [id]);
   return fila?.hash ?? null;
+}
+
+/** Nombre del archivo de la foto de perfil, o null. */
+export async function obtenerFoto(id) {
+  const [fila] = await query('SELECT foto FROM USUARIOS WHERE id = ?', [id]);
+  return fila?.foto ?? null;
+}
+
+export async function guardarFoto(id, nombre) {
+  await query('UPDATE USUARIOS SET foto = ? WHERE id = ?', [nombre, id]);
 }
 
 export async function actualizarEmail(id, email) {

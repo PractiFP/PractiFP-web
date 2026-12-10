@@ -13,7 +13,7 @@ export async function crear(conn, { usuarioId, nombre, localidad }) {
 export async function obtenerPerfil(id) {
   const [fila] = await query(
     `SELECT e.id, e.usuario_id AS usuarioId, e.nombre, e.descripcion, e.web, e.telefono, e.direccion, e.localidad,
-            e.latitud, e.longitud, e.verificada, u.activo
+            e.latitud, e.longitud, e.verificada, u.activo, u.foto
        FROM EMPRESAS e JOIN USUARIOS u ON u.id = e.usuario_id
       WHERE e.id = ?`,
     [id]
@@ -37,7 +37,7 @@ export async function listar({ q, localidad } = {}) {
   if (q) { condiciones.push('e.nombre LIKE ?'); params.push(`%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`); }
   if (localidad) { condiciones.push('e.localidad = ?'); params.push(localidad); }
   const filas = await query(
-    `SELECT e.id, e.nombre, e.descripcion, e.direccion, e.localidad, e.latitud, e.longitud, e.verificada,
+    `SELECT e.id, e.nombre, e.descripcion, e.direccion, e.localidad, e.latitud, e.longitud, e.verificada, u.foto,
             (SELECT COUNT(*) FROM OFERTAS o WHERE o.empresa_id = e.id AND o.activa = TRUE AND o.fecha_limite >= CURRENT_DATE) AS ofertasAbiertas,
             (SELECT ROUND(AVG(v.puntuacion), 1) FROM VALORACIONES v WHERE v.empresa_id = e.id AND v.estado = 'APROBADA') AS valoracionMedia
        FROM EMPRESAS e JOIN USUARIOS u ON u.id = e.usuario_id

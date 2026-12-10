@@ -12,6 +12,7 @@ erDiagram
     ALUMNOS ||--o{ CANDIDATURAS : "presenta"
     OFERTAS ||--o{ CANDIDATURAS : "recibe"
     FASES_SELECCION |o--o{ CANDIDATURAS : "fase actual"
+    CANDIDATURAS ||--o{ MENSAJES : "chat"
     ALUMNOS ||--o{ FAVORITOS : "guarda"
     OFERTAS ||--o{ FAVORITOS : "es guardada"
     ALUMNOS ||--o{ ALUMNO_TECNOLOGIA : "conoce"
@@ -33,6 +34,7 @@ erDiagram
         datetime fecha_registro
         datetime privacidad_aceptada
         int sesiones_desde
+        varchar foto
     }
     RECUPERACIONES {
         int id PK
@@ -116,6 +118,14 @@ erDiagram
         datetime fecha_inscripcion
         enum estado "ENVIADA | REVISADA | ENTREVISTA | ACEPTADA | RECHAZADA"
         int fase_actual_id FK
+    }
+    MENSAJES {
+        int id PK
+        int candidatura_id FK
+        enum autor "ALUMNO | EMPRESA"
+        varchar texto
+        datetime fecha
+        boolean leido
     }
     FAVORITOS {
         int alumno_id PK,FK

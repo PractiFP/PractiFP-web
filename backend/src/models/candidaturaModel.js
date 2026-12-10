@@ -39,7 +39,9 @@ export function listarDeAlumno(alumnoId) {
     `SELECT c.id, c.estado, c.fecha_inscripcion AS fecha,
             o.id AS ofertaId, o.titulo, o.localidad, o.modalidad, o.activa, o.fecha_limite AS fechaLimite,
             ci.codigo AS ciclo,
-            e.id AS empresaId, e.nombre AS empresaNombre, e.verificada AS empresaVerificada,
+            e.id AS empresaId, e.nombre AS empresaNombre, e.verificada AS empresaVerificada, ue.foto AS empresaFoto,
+            (SELECT COUNT(*) FROM MENSAJES m WHERE m.candidatura_id = c.id AND m.autor = 'EMPRESA' AND m.leido = FALSE) AS mensajesSinLeer,
+            (SELECT COUNT(*) FROM MENSAJES m WHERE m.candidatura_id = c.id) AS totalMensajes,
             f.nombre AS faseNombre, f.orden AS faseOrden,
             (SELECT COUNT(*) FROM FASES_SELECCION fs WHERE fs.oferta_id = o.id) AS totalFases,
             (SELECT v.estado FROM VALORACIONES v WHERE v.alumno_id = c.alumno_id AND v.empresa_id = e.id) AS miValoracion
@@ -47,6 +49,7 @@ export function listarDeAlumno(alumnoId) {
        JOIN OFERTAS o   ON o.id = c.oferta_id
        JOIN CICLOS ci   ON ci.id = o.ciclo_id
        JOIN EMPRESAS e  ON e.id = o.empresa_id
+       JOIN USUARIOS ue ON ue.id = e.usuario_id
        LEFT JOIN FASES_SELECCION f ON f.id = c.fase_actual_id
       WHERE c.alumno_id = ?
       ORDER BY c.fecha_inscripcion DESC`,
@@ -54,7 +57,8 @@ export function listarDeAlumno(alumnoId) {
   ).then((filas) => filas.map((f) => ({
     id: f.id, estado: f.estado, fecha: f.fecha,
     oferta: { id: f.ofertaId, titulo: f.titulo, localidad: f.localidad, modalidad: f.modalidad, activa: Boolean(f.activa), fechaLimite: f.fechaLimite, ciclo: f.ciclo },
-    empresa: { id: f.empresaId, nombre: f.empresaNombre, verificada: Boolean(f.empresaVerificada) },
+    empresa: { id: f.empresaId, nombre: f.empresaNombre, verificada: Boolean(f.empresaVerificada), foto: f.empresaFoto ?? null },
+    mensajes: { total: f.totalMensajes, sinLeer: f.mensajesSinLeer },
     faseActual: f.faseNombre ? { nombre: f.faseNombre, orden: f.faseOrden } : null,
     totalFases: f.totalFases,
     miValoracion: f.miValoracion,
@@ -73,7 +77,9 @@ export async function listarDeEmpresa(empresaId, { ofertaId, estado } = {}) {
   const filas = await query(
     `SELECT c.id, c.estado, c.fecha_inscripcion AS fecha, c.fase_actual_id AS faseActualId,
             o.id AS ofertaId, o.titulo AS ofertaTitulo,
-            a.id AS alumnoId, a.nombre, a.apellidos, a.localidad, a.cv_ruta IS NOT NULL AS tieneCv, ci.codigo AS ciclo,
+            a.id AS alumnoId, a.nombre, a.apellidos, a.localidad, a.cv_ruta IS NOT NULL AS tieneCv, ci.codigo AS ciclo, ua.foto,
+            (SELECT COUNT(*) FROM MENSAJES m WHERE m.candidatura_id = c.id AND m.autor = 'ALUMNO' AND m.leido = FALSE) AS mensajesSinLeer,
+            (SELECT COUNT(*) FROM MENSAJES m WHERE m.candidatura_id = c.id) AS totalMensajes,
             (SELECT COUNT(*) FROM OFERTA_TECNOLOGIA ot WHERE ot.oferta_id = o.id AND ot.obligatoria = TRUE) AS obligatorias,
             (SELECT COUNT(*) FROM OFERTA_TECNOLOGIA ot
                JOIN ALUMNO_TECNOLOGIA at ON at.tecnologia_id = ot.tecnologia_id AND at.alumno_id = a.id
@@ -81,6 +87,7 @@ export async function listarDeEmpresa(empresaId, { ofertaId, estado } = {}) {
        FROM CANDIDATURAS c
        JOIN OFERTAS o  ON o.id = c.oferta_id
        JOIN ALUMNOS a  ON a.id = c.alumno_id
+       JOIN USUARIOS ua ON ua.id = a.usuario_id
        LEFT JOIN CICLOS ci ON ci.id = a.ciclo_id
       WHERE ${condiciones.join(' AND ')}
       ORDER BY FIELD(c.estado, 'ENVIADA', 'REVISADA', 'ENTREVISTA', 'ACEPTADA', 'RECHAZADA'), c.fecha_inscripcion DESC`,
@@ -89,7 +96,8 @@ export async function listarDeEmpresa(empresaId, { ofertaId, estado } = {}) {
   return filas.map((f) => ({
     id: f.id, estado: f.estado, fecha: f.fecha, faseActualId: f.faseActualId,
     oferta: { id: f.ofertaId, titulo: f.ofertaTitulo },
-    alumno: { id: f.alumnoId, nombre: f.nombre, apellidos: f.apellidos, localidad: f.localidad, ciclo: f.ciclo, tieneCv: Boolean(f.tieneCv) },
+    alumno: { id: f.alumnoId, nombre: f.nombre, apellidos: f.apellidos, localidad: f.localidad, ciclo: f.ciclo, tieneCv: Boolean(f.tieneCv), foto: f.foto ?? null },
+    mensajes: { total: f.totalMensajes, sinLeer: f.mensajesSinLeer },
     coincidencia: { obligatorias: f.obligatorias, tiene: f.obligatoriasQueTiene },
   }));
 }
