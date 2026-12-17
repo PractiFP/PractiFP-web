@@ -4,7 +4,7 @@ export const RESPONSABLE = {
   nombre: '[Nombre del centro educativo o de la persona responsable]',
   nif: '[NIF o CIF]',
   direccion: '[Dirección postal]',
-  email: '[correo de contacto para temas de privacidad]',
+  email: 'practifphelp@gmail.com',
 };
 
 // Fecha de la última revisión de la política de privacidad

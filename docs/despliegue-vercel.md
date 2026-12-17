@@ -119,7 +119,7 @@ Para que funcione «¿Has olvidado tu contraseña?» hace falta un servidor de c
    | `SMTP_PORT` | `587` |
    | `SMTP_USER` | el *Login* de Brevo |
    | `SMTP_PASS` | la clave SMTP (márcala como *Sensitive*) |
-   | `SMTP_FROM` | `PractiFP <el-correo-que-verificaste@ejemplo.es>` |
+   | `SMTP_FROM` | `PractiFP <practifphelp@gmail.com>` |
 
    Recuerda tener también `FRONTEND_URL` (tabla anterior).
 
