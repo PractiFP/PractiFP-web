@@ -1,5 +1,5 @@
 // Carga y valida las variables de entorno en un único sitio.
-import 'dotenv/config';
+import './cargarEnv.js';
 
 const requeridas = ['DB_HOST', 'DB_USER', 'DB_NAME', 'JWT_SECRET'];
 const faltan = requeridas.filter((k) => !process.env[k]);

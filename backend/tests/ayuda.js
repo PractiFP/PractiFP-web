@@ -1,7 +1,7 @@
 // Utilidades comunes de las pruebas automáticas.
 // Las pruebas usan una base de datos aparte (DB_NAME + "_test") y una carpeta de
 // archivos temporal, así que no tocan los datos de desarrollo.
-import 'dotenv/config';
+import '../src/config/cargarEnv.js';
 import os from 'node:os';
 import path from 'node:path';
 import { mkdtempSync, rmSync } from 'node:fs';

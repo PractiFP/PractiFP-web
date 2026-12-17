@@ -49,22 +49,22 @@ Después elige **una** opción:
 
 ```bash
 # Linux / macOS
-DOTENV_CONFIG_PATH=.env.tidb npm run db:reset
+ARCHIVO_ENV=.env.tidb npm run db:reset
 ```
 
 ```powershell
 # Windows (PowerShell)
-$env:DOTENV_CONFIG_PATH=".env.tidb"; npm run db:reset
+$env:ARCHIVO_ENV=".env.tidb"; npm run db:reset
 ```
 
 **Instalación real** (solo tablas y catálogos) y tu cuenta de administrador:
 
 ```bash
-DOTENV_CONFIG_PATH=.env.tidb npm run db:esquema
-DOTENV_CONFIG_PATH=.env.tidb npm run crear-admin -- tu-correo@ejemplo.es "una contraseña de al menos 12 caracteres"
+ARCHIVO_ENV=.env.tidb npm run db:esquema
+ARCHIVO_ENV=.env.tidb npm run crear-admin -- tu-correo@ejemplo.es "una contraseña de al menos 12 caracteres"
 ```
 
-(En PowerShell, ejecuta primero `$env:DOTENV_CONFIG_PATH=".env.tidb"` y luego los comandos `npm run …`.)
+(En PowerShell, ejecuta primero `$env:ARCHIVO_ENV=".env.tidb"` y luego los comandos `npm run …`.)
 
 > Si aparece el aviso «no se han podido activar las restricciones CHECK en TiDB», no pasa nada: la aplicación valida igualmente todos los datos (plazas, salario, puntuaciones, coordenadas…).
 

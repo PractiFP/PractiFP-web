@@ -31,7 +31,7 @@ if (env.servirFrontend) {
     console.warn('SERVIR_FRONTEND=true pero no existe frontend/dist. Ejecuta "npm run build" en frontend.');
   } else {
     app.use(express.static(DIST, { index: false, maxAge: '7d', setHeaders: (res, f) => { if (f.endsWith('.html')) res.set('Cache-Control', 'no-cache'); } }));
-    app.get('*', (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(DIST, 'index.html')));
+    app.get('/{*ruta}', (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(DIST, 'index.html')));
   }
 }
 

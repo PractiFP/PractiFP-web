@@ -2,8 +2,8 @@
 
 Plataforma web que conecta a estudiantes de Formación Profesional (DAM, DAW, ASIR y otros ciclos) con empresas que ofrecen prácticas.
 
-- **Frontend:** React 18 + Vite (`frontend/`)
-- **Backend:** Node.js + Express, API REST (`backend/`)
+- **Frontend:** React 18 + Vite 8 (`frontend/`)
+- **Backend:** Node.js 20.12 o superior + Express 5, API REST (`backend/`)
 - **Base de datos:** MariaDB (`database/`)
 
 > **Web publicada**: <https://practifp.vercel.app> (Vercel + TiDB Cloud, con datos de prueba; contraseña de las cuentas de prueba: `practifp123`).

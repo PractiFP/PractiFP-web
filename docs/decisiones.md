@@ -125,3 +125,6 @@ Decisiones de las mejoras posteriores (recuperación de contraseña, RGPD y prue
 - **Fuentes servidas desde la propia web** (paquetes `@fontsource`) en lugar de Google Fonts, que recibía la IP de cada visitante. La política de seguridad (CSP) queda en `font-src 'self'`.
 - **GitHub Actions** ejecuta las pruebas de la API con MariaDB 11.4 en los dos modos de almacén de archivos, compila la web y revisa las vulnerabilidades de las dependencias.
 
+- **Express 5 y Vite 8**, las versiones actuales. Express 5 pasa a la función de errores los fallos de las rutas asíncronas sin código extra.
+- **Se mantiene React 18**: React 19 no aporta nada que la aplicación use y aumenta el JavaScript inicial en unos 22 KB comprimidos (de 79 a 101 KB). El mapa sigue en react-leaflet 4, la versión para React 18.
+- **Sin dotenv**: el archivo `.env` lo lee Node con `process.loadEnvFile()` (desde Node 20.12). Para usar otro archivo, `ARCHIVO_ENV=.env.tidb`.
