@@ -36,7 +36,7 @@ const SECCIONES = [
       ['¿Qué es el proceso de selección?', <>Las fases por las que pasa un candidato en una oferta. Las defines en <strong>Procesos de selección</strong> y los alumnos las ven en la ficha de la oferta antes de inscribirse.</>],
       ['¿Cómo gestiono a los candidatos?', <>En <strong>Candidatos</strong> ves a los alumnos inscritos con su currículum y cuántas de las tecnologías pedidas conocen. Desde ahí cambias su estado y la fase del proceso, y puedes escribirles por el chat. El alumno ve los cambios en su panel.</>],
       ['¿Qué significa «Verificada»?', <>Que la administración de PractiFP ha comprobado que la empresa es real. Las empresas sin verificar pueden publicar ofertas igualmente, pero aparecen como «Sin verificar».</>],
-      ['¿Cómo aparezco en el mapa de empresas?', <>Indica la ubicación de tu empresa en <strong>Perfil de empresa</strong>. Allí también puedes añadir tu logo, la descripción, la web y el teléfono.</>],
+      ['¿Cómo aparezco en el mapa de empresas?', <>En <strong>Perfil de empresa</strong>, escribe la dirección y elige una de las sugerencias: la localidad y el marcador del mapa se rellenan solos. Allí también puedes añadir tu logo, la descripción, la web y el teléfono.</>],
       ['¿Puedo responder a una valoración?', <>No. Las valoraciones las escriben los alumnos aceptados y las revisa la administración antes de publicarlas. Puedes verlas en <strong>Valoraciones</strong>. Si crees que una incumple las normas, escríbenos.</>],
     ],
   },
