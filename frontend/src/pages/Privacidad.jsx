@@ -91,7 +91,8 @@ export default function Privacidad() {
         <p>
           PractiFP no usa cookies ni herramientas de analítica o publicidad. Para mantener tu sesión iniciada guarda un
           identificador en el almacenamiento local de tu navegador, que es imprescindible para el servicio y se borra al
-          cerrar sesión. Las fuentes tipográficas se sirven desde nuestro propio servidor.
+          cerrar sesión. Si eliges el tema claro u oscuro, esa preferencia también se guarda ahí, solo en tu navegador.
+          Las fuentes tipográficas se sirven desde nuestro propio servidor.
         </p>
 
         <p className="nota">¿Dudas? Escribe a {RESPONSABLE.email} o vuelve a <Link to="/">la página de inicio</Link>.</p>

@@ -6,6 +6,7 @@ import { RUTA_PANEL, NOMBRE_PANEL, RUTA_PERFIL } from '../utils/rutas.js';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
 import Icono from './Icono.jsx';
+import BotonTema from './BotonTema.jsx';
 
 export default function Header() {
   const { usuario, cargando, cerrarSesion } = useAuth();
@@ -32,6 +33,7 @@ export default function Header() {
         </nav>
 
         <div className="cabecera__acciones">
+          <BotonTema />
           {!cargando && !usuario && (
             <>
               <Link to="/login" className="boton boton--fantasma solo-escritorio">Iniciar sesión</Link>

@@ -31,8 +31,31 @@
   color-scheme: light;
 }
 
+/* Modo oscuro: lo elige la persona con el botón de la cabecera (data-tema="oscuro")
+   o, si no ha elegido nada, se sigue el tema del sistema. Los dos bloques deben tener los mismos valores. */
+:root[data-tema="oscuro"] {
+  --bg: #0B1514;
+  --surface: #111F1E;
+  --surface-2: #182B29;
+  --fg: #E4EEEC;
+  --muted: #93A8A5;
+  --line: #253937;
+  --primary: #4DBAB2;
+  --primary-h: #6FCFC8;
+  --primary-fg: #05201E;
+  --primary-soft: #163B38;
+  --accent: #F5C05A;
+  --accent-soft: #3A2F17;
+  --ok: #4CC27F;
+  --warn: #E3A64E;
+  --bad: #F07B57;
+  --info: #7DA6FF;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25);
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     --bg: #0B1514;
     --surface: #111F1E;
     --surface-2: #182B29;
