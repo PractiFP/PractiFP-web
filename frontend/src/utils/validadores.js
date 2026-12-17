@@ -19,7 +19,6 @@ export const reglas = {
   telefono: () => (v) => (v && !/^\+?[0-9\s]{9,15}$/.test(String(v).trim()) ? 'Introduce un teléfono válido (9 a 15 cifras).' : null),
   numeroEntre: (min, max, msg) => (v) =>
     v !== undefined && v !== null && v !== '' && !(Number.isFinite(Number(v)) && Number(v) >= min && Number(v) <= max) ? msg || `Debe estar entre ${min} y ${max}.` : null,
-  ambosONinguno: (otro, msg) => (v, datos) => (!v && datos[otro] ? msg : null),
   distintoDe: (otro, msg) => (v, datos) => (v && v === datos[otro] ? msg : null),
   igualA: (otro, msg) => (v, datos) => (v !== datos[otro] ? msg : null),
 };

@@ -14,6 +14,7 @@ import proyectosRoutes from './proyectos.routes.js';
 import adminRoutes from './admin.routes.js';
 import instalacionRoutes from './instalacion.routes.js';
 import fotosRoutes from './fotos.routes.js';
+import direccionesRoutes from './direcciones.routes.js';
 
 const router = Router();
 
@@ -31,5 +32,6 @@ router.use('/proyectos', proyectosRoutes);
 router.use('/admin', adminRoutes);
 router.use('/instalacion', instalacionRoutes);
 router.use('/fotos', fotosRoutes);
+router.use('/direcciones', direccionesRoutes);
 
 export default router;

@@ -9,7 +9,7 @@ Decisiones que el documento de requisitos no especificaba. Se aplicó la opción
 | 3 | Quién puede valorar | Solo alumnos con candidatura ACEPTADA en la empresa; se publican tras moderación | 6 ✔ |
 | 4 | Imagen de los proyectos | Subida con Multer (JPG, PNG o WebP, máx. 2 MB) | 6 ✔ |
 | 5 | Empresas cercanas | Filtrar el mapa por localidad y centrarlo en ella | 6 ✔ |
-| 6 | Coordenadas de la empresa | Se escriben a mano o se eligen pulsando en el mapa del perfil | 3 ✔ / 6 ✔ |
+| 6 | Coordenadas de la empresa | Se obtienen al elegir la dirección en el buscador; se ajustan arrastrando el marcador o pulsando en el mapa | 3 ✔ / 6 ✔ |
 | 7 | Eliminar ofertas con candidaturas | Se avisa y se recomienda desactivar; el borrado elimina en cascada | 4 ✔ |
 | 8 | Iconos | SVG propios en el componente `Icono` (sin librerías) | 1 ✔ |
 | 9 | Validación | Validadores propios, sin librerías externas | 2 ✔ |
@@ -128,3 +128,4 @@ Decisiones de las mejoras posteriores (recuperación de contraseña, RGPD y prue
 - **Express 5 y Vite 8**, las versiones actuales. Express 5 pasa a la función de errores los fallos de las rutas asíncronas sin código extra.
 - **Se mantiene React 18**: React 19 no aporta nada que la aplicación use y aumenta el JavaScript inicial en unos 22 KB comprimidos (de 79 a 101 KB). El mapa sigue en react-leaflet 4, la versión para React 18.
 - **Sin dotenv**: el archivo `.env` lo lee Node con `process.loadEnvFile()` (desde Node 20.12). Para usar otro archivo, `ARCHIVO_ENV=.env.tidb`.
+- **Buscador de direcciones con CartoCiudad** (Instituto Geográfico Nacional): gratuito, sin clave y con los números de portal de toda España. No se usa Nominatim (OpenStreetMap) porque sus normas prohíben las sugerencias mientras se escribe. Se consulta desde la API para no abrir la política de seguridad (CSP) a otro dominio ni darle la IP de la empresa. Si falla, la ubicación se puede marcar en el mapa. Ya no se muestran la latitud y la longitud, que se siguen guardando igual.

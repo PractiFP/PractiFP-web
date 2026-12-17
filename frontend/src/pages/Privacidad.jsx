@@ -58,6 +58,8 @@ export default function Privacidad() {
           <li>El <strong>servicio de correo</strong> que envía los mensajes de la plataforma.</li>
           <li>El <strong>mapa de empresas</strong> carga las imágenes del mapa desde los servidores de OpenStreetMap,
             que reciben tu dirección IP al verlo.</li>
+          <li>El <strong>buscador de direcciones</strong> del perfil de empresa consulta CartoCiudad, del Instituto Geográfico
+            Nacional. Solo recibe el texto de la dirección que se busca, no tu IP ni los datos de tu cuenta.</li>
         </ul>
 
         <h2>7. Cuánto tiempo los guardamos</h2>

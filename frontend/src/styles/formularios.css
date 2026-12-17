@@ -76,3 +76,21 @@ textarea.entrada { resize: vertical; min-height: 110px; line-height: 1.5; }
 .auth__enlace { margin: -6px 0 0; font-size: .9rem; text-align: right; }
 .casilla--legal { align-items: flex-start; line-height: 1.45; }
 .casilla--legal input { margin-top: 3px; }
+
+/* ---------- Buscador de direcciones ---------- */
+.rejilla-direccion { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.buscador-direccion { position: relative; min-width: 0; }
+.buscador-direccion__panel { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--shadow); overflow: hidden; }
+.buscador-direccion__panel ul { list-style: none; margin: 0; padding: 4px; max-height: 320px; overflow-y: auto; }
+.buscador-direccion__panel li { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: var(--r-sm); cursor: pointer; }
+.buscador-direccion__panel li[aria-selected="true"] { background: var(--primary-soft); }
+.buscador-direccion__panel li .icono { flex: none; color: var(--primary); }
+.buscador-direccion__panel li span { display: flex; flex-direction: column; min-width: 0; }
+.buscador-direccion__panel li strong { font-weight: 600; }
+.buscador-direccion__panel small { color: var(--muted); font-size: .82rem; }
+.buscador-direccion__panel p { margin: 0; padding: 12px 14px; color: var(--muted); font-size: .9rem; }
+.buscador-direccion__fuente { display: block; padding: 6px 14px; border-top: 1px solid var(--line); }
+.ubicacion-estado { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .86rem; color: var(--muted); }
+.ubicacion-estado > span { flex: 1 1 240px; }
+.ubicacion-estado--aviso { color: var(--warn); font-weight: 500; }
+@media (max-width: 640px) { .rejilla-direccion { grid-template-columns: 1fr; } }

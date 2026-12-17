@@ -103,6 +103,8 @@ Deberías ver `Conectado a MariaDB ...`. Comprueba en el navegador: <http://loca
 
 El mapa de empresas usa **Leaflet** con las teselas de **OpenStreetMap** (`tile.openstreetmap.org`), por lo que necesita conexión a Internet. Leaflet se descarga solo en las páginas que muestran un mapa. Las empresas sin coordenadas no aparecen en el mapa (se avisa debajo).
 
+En su perfil, la empresa escribe su dirección y elige una sugerencia: se rellena la localidad y se coloca el marcador, que se puede arrastrar para ajustarlo. Las sugerencias vienen de **CartoCiudad** (Instituto Geográfico Nacional, CC BY 4.0), sin clave ni configuración; las pide el backend, que necesita conexión a Internet.
+
 Pulsar una tarjeta del listado muestra esa empresa en el mapa. El botón «Ver en el mapa de empresas» de cada ficha abre `/empresas?empresa=<id>`, con el mapa ya centrado en ella. Se puede hacer zoom con los botones, la rueda del ratón, doble clic o pellizcando con dos dedos en el móvil.
 
 ## Chat con los candidatos
@@ -347,6 +349,8 @@ Las rutas privadas necesitan la cabecera `Authorization: Bearer <token>`.
 | GET | `/api/alumnos/:id` | Público | Perfil público (sin correo); indica `puedeVerCv` según quien consulta |
 | GET | `/api/alumnos/:id/cv` | Con permiso | Currículum en PDF: el propio alumno, un administrador o una empresa en cuyas ofertas se ha inscrito |
 | GET / PUT | `/api/empresas/yo` | Empresa | Ver y editar el perfil de la empresa |
+| GET | `/api/direcciones` | Empresa | Sugerencias de direcciones (`?q=`, mínimo 4 caracteres) con localidad y coordenadas |
+| GET | `/api/direcciones/calles/:id` | Empresa | Coordenadas de una calle sugerida sin número |
 | GET | `/api/empresas` | Público | Listado de empresas (`?q=&localidad=`) con ofertas abiertas y valoración media |
 | GET | `/api/empresas/:id` | Público | Ficha pública de la empresa |
 | GET | `/api/empresas/yo/ofertas` | Empresa | Todas sus ofertas (también inactivas) con número de candidaturas |
