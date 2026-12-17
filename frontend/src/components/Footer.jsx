@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="contenedor pie__fila">
         <span>PractiFP · Prácticas de Formación Profesional</span>
         <span className="pie__enlaces">
+          <Link to="/ayuda">Ayuda</Link>
           <Link to="/privacidad">Política de privacidad</Link>
           <span>© {new Date().getFullYear()}</span>
         </span>

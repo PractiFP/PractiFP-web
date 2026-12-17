@@ -14,6 +14,7 @@ const TITULOS = [
   [/^\/recuperar-contrasena$/, 'Recuperar la contraseña'],
   [/^\/restablecer-contrasena$/, 'Elegir una contraseña nueva'],
   [/^\/privacidad$/, 'Política de privacidad'],
+  [/^\/ayuda$/, 'Ayuda'],
   [/^\/panel\/alumno$/, 'Mi panel'],
   [/^\/panel\/alumno\/perfil$/, 'Mi perfil'],
   [/^\/panel\/alumno\/portfolio$/, 'Mi portfolio'],

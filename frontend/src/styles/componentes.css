@@ -197,3 +197,11 @@
 .texto-legal ul { padding-left: 1.2em; }
 .texto-legal li { margin-bottom: 6px; }
 @media (max-width: 600px) { .texto-legal { padding: 20px; margin: 16px auto; } }
+
+/* Página de ayuda: preguntas desplegables */
+.ayuda__pregunta { border-bottom: 1px solid var(--line); }
+.ayuda__pregunta summary { cursor: pointer; padding: 12px 4px; font-weight: 600; list-style-position: outside; margin-left: 1.1em; }
+.ayuda__pregunta summary:hover { color: var(--primary); }
+.ayuda__pregunta[open] summary { color: var(--primary); }
+.ayuda__pregunta p { padding: 0 4px 14px 1.1em; color: var(--fg); }
+.ayuda section + section { margin-top: 8px; }

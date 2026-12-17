@@ -19,6 +19,7 @@ import Empresas from './pages/Empresas.jsx';
 const RecuperarPassword = lazy(() => import('./pages/RecuperarPassword.jsx'));
 const RestablecerPassword = lazy(() => import('./pages/RestablecerPassword.jsx'));
 const Privacidad = lazy(() => import('./pages/Privacidad.jsx'));
+const Ayuda = lazy(() => import('./pages/Ayuda.jsx'));
 const PerfilAlumno = lazy(() => import('./pages/PerfilAlumno.jsx'));
 const DetalleEmpresa = lazy(() => import('./pages/DetalleEmpresa.jsx'));
 const DashboardAlumno = lazy(() => import('./pages/panel/DashboardAlumno.jsx'));
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/empresas/:id" element={<DetalleEmpresa />} />
         <Route path="/alumnos/:id" element={<PerfilAlumno />} />
         <Route path="/privacidad" element={<Privacidad />} />
+        <Route path="/ayuda" element={<Ayuda />} />
         <Route path="/restablecer-contrasena" element={<RestablecerPassword />} />
         <Route element={<SoloInvitados />}>
           <Route path="/login" element={<Login />} />
