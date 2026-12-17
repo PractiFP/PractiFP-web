@@ -75,3 +75,17 @@
 .zona-peligro { border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
 .zona-peligro .tarjeta__titulo { color: var(--bad); }
 .acciones-fila { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Últimas candidaturas en el resumen del alumno */
+.ultimas-candidaturas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ultimas-candidaturas li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ultimas-candidaturas li:first-child { border-top: 0; padding-top: 0; }
+.ultimas-candidaturas li:last-child { padding-bottom: 0; }
+.ultimas-candidaturas__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ultimas-candidaturas__estado { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.aviso-mensajes { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--warn); text-decoration: none; }
+.aviso-mensajes:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  .ultimas-candidaturas li { flex-wrap: wrap; }
+  .ultimas-candidaturas__estado { width: 100%; justify-content: flex-start; padding-left: 52px; }
+}

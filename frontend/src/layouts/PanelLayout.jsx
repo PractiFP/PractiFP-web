@@ -12,7 +12,7 @@ import { mensajesSinLeer, EVENTO_MENSAJES_LEIDOS } from '../services/mensajesSer
 // Las secciones se irán añadiendo en cada fase (perfil, ofertas, candidaturas...)
 const MENU = {
   ALUMNO: [
-    { to: '/panel/alumno', texto: 'Dashboard', icono: 'panel' },
+    { to: '/panel/alumno', texto: 'Resumen', icono: 'panel' },
     { to: '/panel/alumno/perfil', texto: 'Mi perfil', icono: 'usuario' },
     { to: '/panel/alumno/portfolio', texto: 'Mi portfolio', icono: 'codigo' },
     { to: '/panel/alumno/tecnologias', texto: 'Mis tecnologías', icono: 'capas' },
@@ -21,7 +21,7 @@ const MENU = {
     { to: '/panel/alumno/configuracion', texto: 'Configuración', icono: 'ajustes' },
   ],
   EMPRESA: [
-    { to: '/panel/empresa', texto: 'Dashboard', icono: 'panel' },
+    { to: '/panel/empresa', texto: 'Resumen', icono: 'panel' },
     { to: '/panel/empresa/perfil', texto: 'Perfil de empresa', icono: 'empresa' },
     { to: '/panel/empresa/ofertas', texto: 'Mis ofertas', icono: 'maletin' },
     { to: '/panel/empresa/ofertas/nueva', texto: 'Crear oferta', icono: 'mas' },
@@ -31,7 +31,7 @@ const MENU = {
     { to: '/panel/empresa/configuracion', texto: 'Configuración', icono: 'ajustes' },
   ],
   ADMIN: [
-    { to: '/panel/admin', texto: 'Dashboard', icono: 'panel' },
+    { to: '/panel/admin', texto: 'Resumen', icono: 'panel' },
     { to: '/panel/admin/usuarios', texto: 'Usuarios', icono: 'usuarios' },
     { to: '/panel/admin/empresas', texto: 'Empresas', icono: 'empresa' },
     { to: '/panel/admin/verificacion', texto: 'Verificación', icono: 'escudo' },
